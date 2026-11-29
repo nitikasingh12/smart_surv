@@ -26,9 +26,7 @@ except ImportError:
 PANEL_W, PANEL_H = 426, 240  # each dashboard tile
 
 
-# --------------------------------------------------------------------------
-# 1. IMAGE PROCESSING
-# --------------------------------------------------------------------------
+
 def preprocess(frame, width=640):
     """Resize (keeping aspect ratio), convert to grayscale, enhance with CLAHE."""
     h, w = frame.shape[:2]
@@ -38,9 +36,7 @@ def preprocess(frame, width=640):
     return frame, gray, enhanced
 
 
-# --------------------------------------------------------------------------
-# 2. IMAGE SEGMENTATION
-# --------------------------------------------------------------------------
+
 def segment(frame, enhanced, use_kmeans=False, min_area=800):
     """Edges + Otsu threshold + contour-based object segmentation."""
     blur = cv2.GaussianBlur(enhanced, (5, 5), 0)
@@ -63,9 +59,7 @@ def segment(frame, enhanced, use_kmeans=False, min_area=800):
     return out, len(big)
 
 
-# --------------------------------------------------------------------------
-# 3. FEATURE EXTRACTION
-# --------------------------------------------------------------------------
+
 class FeatureExtractor:
     def __init__(self):
         self.hog = cv2.HOGDescriptor()
@@ -86,9 +80,7 @@ class FeatureExtractor:
         return out, len(kps), len(rects)
 
 
-# --------------------------------------------------------------------------
-# 4. FACE DETECTION (Viola-Jones / Haar Cascade)
-# --------------------------------------------------------------------------
+
 class FaceDetector:
     def __init__(self):
         path = cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
@@ -103,9 +95,7 @@ class FaceDetector:
                                              minNeighbors=5, minSize=(40, 40))
 
 
-# --------------------------------------------------------------------------
-# 6. MOTION DETECTION
-# --------------------------------------------------------------------------
+
 class MotionDetector:
     def __init__(self):
         self.bg = cv2.createBackgroundSubtractorMOG2(history=300, varThreshold=32,
@@ -135,9 +125,7 @@ class MotionDetector:
         return cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR), float(mag.mean())
 
 
-# --------------------------------------------------------------------------
-# 5 + 7. OBJECT DETECTION (YOLO) AND TRACKING (ByteTrack)
-# --------------------------------------------------------------------------
+
 class ObjectTracker:
     def __init__(self, weights="yolov8n.pt", conf=0.4):
         if not HAS_YOLO:
@@ -169,9 +157,7 @@ class ObjectTracker:
         return out, dict(counts)
 
 
-# --------------------------------------------------------------------------
-# 8. OCR
-# --------------------------------------------------------------------------
+
 def extract_text(gray):
     if not HAS_OCR:
         return ""
@@ -184,9 +170,7 @@ def extract_text(gray):
         return f"[OCR unavailable: {e}]"
 
 
-# --------------------------------------------------------------------------
-# 9. DASHBOARD
-# --------------------------------------------------------------------------
+
 def tile(img, title):
     if img.ndim == 2:
         img = cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)
@@ -274,9 +258,9 @@ class SmartSurveillance:
         fig.tight_layout(); fig.savefig(path, dpi=120); plt.close(fig)
 
 
-# --------------------------------------------------------------------------
+
 # MAIN
-# --------------------------------------------------------------------------
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--source", required=True, help="image path, video path, or 0 for webcam")
@@ -292,7 +276,7 @@ def main():
     system = SmartSurveillance(a.weights, a.ocr_every, a.kmeans)
     src = int(a.source) if a.source.isdigit() else a.source
 
-    # ---- single image ----
+   
     if isinstance(src, str) and src.lower().endswith((".jpg", ".jpeg", ".png", ".bmp", ".webp")):
         img = cv2.imread(src)
         if img is None:
@@ -303,7 +287,7 @@ def main():
         print("OCR text:", system.last_text or "(none)")
         return
 
-    # ---- video / webcam ----
+    
     cap = cv2.VideoCapture(src)
     if not cap.isOpened():
         raise RuntimeError(f"Cannot open source: {a.source}")
