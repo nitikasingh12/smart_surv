@@ -1,7 +1,0 @@
-__pycache__/
-*.pyc
-output/
-.venv/
-.git/
-*.mp4
-.env
