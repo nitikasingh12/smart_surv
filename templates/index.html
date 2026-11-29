@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Surveillance | Computer Vision</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span> SmartSurveillance<span class="sub">AI Vision Console</span></div>
+  <div class="chips">
+    <span>YOLO</span><span>Haar</span><span>HOG</span><span>MOG2</span><span>Optical Flow</span><span>OCR</span>
+  </div>
+</header>
+
+<main>
+  <section class="grid">
+    <div class="card">
+      <h2>1 · Input</h2>
+      <label id="drop" class="drop" for="file">
+        <input id="file" type="file" hidden
+               accept=".jpg,.jpeg,.png,.bmp,.webp,.mp4,.avi,.mov,.mkv,.webm">
+        <div class="drop-icon">⬆</div>
+        <div id="drop-text">Drop an image or video here<br><small>or click to browse (max 100 MB)</small></div>
+      </label>
+
+      <div class="settings">
+        <label>Max video frames <b id="mf-val">150</b>
+          <input id="max_frames" type="range" min="30" max="600" step="10" value="150"></label>
+        <label>OCR every N frames <b id="oc-val">30</b>
+          <input id="ocr_every" type="range" min="5" max="120" step="5" value="30"></label>
+        <label class="check"><input id="kmeans" type="checkbox"> K-Means colour segmentation</label>
+      </div>
+      <button id="run" class="btn" disabled>Run analysis</button>
+      <p class="hint">Tip: clips of 5–15 seconds finish fastest on CPU.</p>
+    </div>
+
+    <div class="card live">
+      <h2>2 · Live view</h2>
+      <div class="stage">
+        <img id="live-img" alt="" hidden>
+        <div id="placeholder" class="placeholder">Results appear here while processing</div>
+      </div>
+      <div class="progress" id="progress" hidden><div id="bar"></div></div>
+      <div id="status" class="status">Waiting for a file…</div>
+    </div>
+  </section>
+
+  <section id="results" class="results" hidden>
+    <h2>3 · Results</h2>
+    <div id="stats" class="stats"></div>
+
+    <div class="card" id="video-card" hidden>
+      <h3>Dashboard video</h3>
+      <video id="video" controls playsinline></video>
+      <a id="video-dl" class="link" download>Download video</a>
+    </div>
+
+    <div class="card" id="image-card" hidden>
+      <h3>Dashboard</h3>
+      <img id="dash-img" alt="Dashboard">
+      <a id="dash-dl" class="link" download>Download PNG</a>
+    </div>
+
+    <div class="card" id="report-card" hidden>
+      <h3>Analytics report</h3>
+      <img id="report-img" alt="Report">
+      <a id="report-dl" class="link" download>Download report</a>
+    </div>
+
+    <div class="card">
+      <h3>OCR text</h3>
+      <pre id="ocr">–</pre>
+    </div>
+
+    <div class="card" id="snap-card" hidden>
+      <h3>Sample frames</h3>
+      <div id="snaps" class="snaps"></div>
+    </div>
+  </section>
+
+  <section id="history-card" class="card" hidden>
+    <div class="row">
+      <h2>History <small>(stored in Supabase)</small></h2>
+      <button id="refresh" class="mini">Refresh</button>
+    </div>
+    <div class="table-wrap">
+      <table id="history">
+        <thead><tr><th>Date</th><th>File</th><th>Type</th><th>Frames</th>
+          <th>Objects</th><th>Faces</th><th>Open</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p id="history-empty" class="hint" hidden>No saved analyses yet.</p>
+  </section>
+
+  <section class="card legend">
+    <h3>Dashboard panels</h3>
+    <ol>
+      <li>YOLO detection, tracking IDs, Haar faces</li>
+      <li>Grayscale + CLAHE enhancement</li>
+      <li>Segmentation: Canny, Otsu, contours</li>
+      <li>Motion mask (MOG2 background subtraction)</li>
+      <li>Dense optical flow (Farneback)</li>
+      <li>ORB keypoints, HOG people, OCR text</li>
+    </ol>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

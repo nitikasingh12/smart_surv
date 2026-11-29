@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: smart-surveillance
+    runtime: docker
+    plan: standard        # 2 GB RAM; PyTorch + YOLO will not fit in 512 MB
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: SUPABASE_URL
+        sync: false       # you enter these in the Render dashboard
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: SUPABASE_BUCKET
+        value: results
