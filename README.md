@@ -29,7 +29,6 @@ The system is designed with a modular architecture that combines a Flask backend
 - **Analysis History:** Stores analysis records and frame-level statistics using Supabase.
 - **Result Storage:** Stores processed videos, reports, and images in cloud storage.
 - **Command-Line Execution:** Runs the computer vision pipeline independently of the web interface.
-- **Docker Deployment:** Containerized application deployment using Docker and Render.
 
 ---
 
@@ -107,7 +106,6 @@ flowchart TD
 | Supabase | Database and cloud storage |
 | PostgreSQL | Database |
 | FFmpeg | Video processing support |
-| Docker | Containerization |
 | Render | Cloud deployment |
 
 ---
@@ -122,10 +120,10 @@ ss-web/
 ├── smart_surveillance.py
 ├── supabase_schema.sql
 ├── requirements.txt
-├── Dockerfile
+├
 ├── render.yaml
 ├── .env.example
-├── .dockerignore
+├
 ├── .gitignore
 │
 ├── templates/
@@ -145,7 +143,6 @@ ss-web/
 | `smart_surveillance.py` | Core computer vision pipeline and command-line execution. |
 | `supabase_schema.sql` | Database tables and storage configuration setup. |
 | `requirements.txt` | Required Python packages. |
-| `Dockerfile` | Docker container configuration. |
 | `render.yaml` | Render deployment configuration. |
 | `.env.example` | Environment variable template. |
 | `templates/index.html` | Main dashboard interface. |
