@@ -1,30 +1,4 @@
-"""
-AI-Powered Smart Surveillance and Object Detection System
-==========================================================
-Integrated Computer Vision project covering:
- 1. Image Processing      (load, resize, grayscale, CLAHE enhancement)
- 2. Image Segmentation    (Canny edges, Otsu threshold, contours, K-Means)
- 3. Feature Extraction    (HOG descriptor + HOG people detector, ORB keypoints)
- 4. Face Detection        (Viola-Jones / Haar Cascade)
- 5. Object Detection      (YOLO via Ultralytics)
- 6. Motion Detection      (MOG2 background subtraction + Farneback optical flow)
- 7. Object Tracking       (YOLO + ByteTrack IDs with motion trails)
- 8. OCR                   (Tesseract on frames)
- 9. Dashboard             (6-panel live mosaic video + Matplotlib summary report)
 
-Install:
-    pip install opencv-python numpy matplotlib scikit-learn ultralytics pytesseract
-    # Tesseract engine:
-    #   Colab / Ubuntu : apt-get install -y tesseract-ocr
-    #   Windows        : https://github.com/UB-Mannheim/tesseract/wiki
-    #   macOS          : brew install tesseract
-
-Usage:
-    python smart_surveillance.py --source photo.jpg
-    python smart_surveillance.py --source video.mp4 --out output
-    python smart_surveillance.py --source 0              # webcam (needs a display)
-    python smart_surveillance.py --source video.mp4 --show --kmeans
-"""
 
 import argparse
 import os
